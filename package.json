@@ -1,19 +1,19 @@
 {
-  "name": "kanban-markdown",
-  "displayName": "Kanban Markdown",
-  "description": "A kanban board for your codebase. Features stored as markdown.",
-  "version": "1.15.1",
+  "name": "kanban-iaca",
+  "displayName": "Kanban IACA",
+  "description": "Kanban partagé pour les projets d'équipe en classe (réseaux pédagogiques type IACA). Fork de Kanban Markdown (LachyFS).",
+  "version": "0.1.0",
   "packageManager": "pnpm@9.15.9",
-  "publisher": "LachyFS",
+  "publisher": "electropol-fr",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LachyFS/kanban-markdown-vscode-extension"
+    "url": "https://github.com/electropol-fr/kanban-iaca"
   },
   "bugs": {
-    "url": "https://github.com/LachyFS/kanban-markdown-vscode-extension/issues"
+    "url": "https://github.com/electropol-fr/kanban-iaca/issues"
   },
-  "homepage": "https://github.com/LachyFS/kanban-markdown-vscode-extension#readme",
+  "homepage": "https://github.com/electropol-fr/kanban-iaca#readme",
   "icon": "resources/icon.png",
   "galleryBanner": {
     "color": "#1e1e1e",
@@ -31,11 +31,15 @@
     "markdown",
     "project management",
     "task management",
-    "board"
+    "board",
+    "STI2D",
+    "classe",
+    "IACA",
+    "français"
   ],
   "activationEvents": [
-    "onWebviewPanel:kanban-markdown.panel",
-    "onView:kanban-markdown.boardView"
+    "onWebviewPanel:kanban-iaca.panel",
+    "onView:kanban-iaca.boardView"
   ],
   "main": "./dist/extension.js",
   "l10n": "./l10n",
@@ -43,16 +47,16 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "kanban-markdown",
+          "id": "kanban-iaca",
           "title": "%viewContainer.title%",
           "icon": "resources/kanban.svg"
         }
       ]
     },
     "views": {
-      "kanban-markdown": [
+      "kanban-iaca": [
         {
-          "id": "kanban-markdown.boardView",
+          "id": "kanban-iaca.boardView",
           "name": "%view.board.name%",
           "type": "webview"
         }
@@ -60,7 +64,7 @@
     },
     "commands": [
       {
-        "command": "kanban-markdown.open",
+        "command": "kanban-iaca.open",
         "title": "%command.open.title%",
         "category": "%command.category%",
         "icon": {
@@ -69,7 +73,7 @@
         }
       },
       {
-        "command": "kanban-markdown.addFeature",
+        "command": "kanban-iaca.addFeature",
         "title": "%command.addFeature.title%",
         "category": "%command.category%"
       }
@@ -77,7 +81,7 @@
     "configuration": {
       "title": "%config.title%",
       "properties": {
-        "kanban-markdown.language": {
+        "kanban-iaca.language": {
           "type": "string",
           "default": "auto",
           "enum": [
@@ -96,12 +100,12 @@
           ],
           "description": "%config.language.description%"
         },
-        "kanban-markdown.featuresDirectory": {
+        "kanban-iaca.featuresDirectory": {
           "type": "string",
           "default": ".devtool/features",
           "description": "%config.featuresDirectory.description%"
         },
-        "kanban-markdown.filenamePattern": {
+        "kanban-iaca.filenamePattern": {
           "type": "string",
           "default": "name-date",
           "enum": [
@@ -118,7 +122,7 @@
           ],
           "description": "%config.filenamePattern.description%"
         },
-        "kanban-markdown.defaultPriority": {
+        "kanban-iaca.defaultPriority": {
           "type": "string",
           "default": "medium",
           "enum": [
@@ -135,7 +139,7 @@
           ],
           "description": "%config.defaultPriority.description%"
         },
-        "kanban-markdown.defaultStatus": {
+        "kanban-iaca.defaultStatus": {
           "type": "string",
           "default": "backlog",
           "enum": [
@@ -154,7 +158,7 @@
           ],
           "description": "%config.defaultStatus.description%"
         },
-        "kanban-markdown.columns": {
+        "kanban-iaca.columns": {
           "type": "array",
           "default": [
             {
@@ -207,7 +211,7 @@
             ]
           }
         },
-        "kanban-markdown.aiAgent": {
+        "kanban-iaca.aiAgent": {
           "type": "string",
           "default": "claude",
           "enum": [
@@ -226,62 +230,62 @@
           ],
           "description": "%config.aiAgent.description%"
         },
-        "kanban-markdown.showPriorityBadges": {
+        "kanban-iaca.showPriorityBadges": {
           "type": "boolean",
           "default": true,
           "description": "%config.showPriorityBadges.description%"
         },
-        "kanban-markdown.showAssignee": {
+        "kanban-iaca.showAssignee": {
           "type": "boolean",
           "default": true,
           "description": "%config.showAssignee.description%"
         },
-        "kanban-markdown.showDueDate": {
+        "kanban-iaca.showDueDate": {
           "type": "boolean",
           "default": true,
           "description": "%config.showDueDate.description%"
         },
-        "kanban-markdown.showLabels": {
+        "kanban-iaca.showLabels": {
           "type": "boolean",
           "default": true,
           "description": "%config.showLabels.description%"
         },
-        "kanban-markdown.showEpic": {
+        "kanban-iaca.showEpic": {
           "type": "boolean",
           "default": true,
           "description": "%config.showEpic.description%"
         },
-        "kanban-markdown.showBuildWithAI": {
+        "kanban-iaca.showBuildWithAI": {
           "type": "boolean",
           "default": true,
           "description": "%config.showBuildWithAI.description%"
         },
-        "kanban-markdown.showFileName": {
+        "kanban-iaca.showFileName": {
           "type": "boolean",
           "default": false,
           "description": "%config.showFileName.description%"
         },
-        "kanban-markdown.compactMode": {
+        "kanban-iaca.compactMode": {
           "type": "boolean",
           "default": false,
           "description": "%config.compactMode.description%"
         },
-        "kanban-markdown.addNewCardsToTop": {
+        "kanban-iaca.addNewCardsToTop": {
           "type": "boolean",
           "default": false,
           "description": "%config.addNewCardsToTop.description%"
         },
-        "kanban-markdown.markdownEditorMode": {
+        "kanban-iaca.markdownEditorMode": {
           "type": "boolean",
           "default": false,
           "description": "%config.markdownEditorMode.description%"
         },
-        "kanban-markdown.hideScrollbar": {
+        "kanban-iaca.hideScrollbar": {
           "type": "boolean",
           "default": false,
           "description": "%config.hideScrollbar.description%"
         },
-        "kanban-markdown.zoomLevel": {
+        "kanban-iaca.zoomLevel": {
           "type": "number",
           "default": 1,
           "minimum": 0.5,
@@ -293,7 +297,7 @@
     "menus": {
       "editor/title/run": [
         {
-          "command": "kanban-markdown.open",
+          "command": "kanban-iaca.open",
           "when": "resourceLangId == markdown"
         }
       ]
