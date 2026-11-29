@@ -32,7 +32,7 @@ async function createFeatureFromPrompts(): Promise<void> {
   if (!title) return
 
   // Ask for status
-  const config = vscode.workspace.getConfiguration('kanban-iaca')
+  const config = vscode.workspace.getConfiguration('kanban-classe')
   const statusItems: StatusQuickPickItem[] = config.get<KanbanColumn[]>('columns', DEFAULT_COLUMNS).map(column => ({
     label: column.name, statusValue: column.id
   }))
@@ -110,7 +110,7 @@ export function activate(context: vscode.ExtensionContext) {
   )
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('kanban-iaca.open', () => {
+    vscode.commands.registerCommand('kanban-classe.open', () => {
       const wasOpen = !!KanbanPanel.currentPanel
       KanbanPanel.createOrShow(context.extensionUri, context)
       if (!wasOpen && KanbanPanel.currentPanel) {
@@ -123,7 +123,7 @@ export function activate(context: vscode.ExtensionContext) {
   )
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('kanban-iaca.addFeature', () => {
+    vscode.commands.registerCommand('kanban-classe.addFeature', () => {
       createFeatureFromPrompts()
     })
   )

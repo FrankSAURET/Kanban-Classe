@@ -28,7 +28,7 @@ interface CreateFeatureData {
 }
 
 export class KanbanPanel {
-  public static readonly viewType = 'kanban-iaca.panel'
+  public static readonly viewType = 'kanban-classe.panel'
   public static currentPanel: KanbanPanel | undefined
 
   private readonly _panel: vscode.WebviewPanel
@@ -112,7 +112,7 @@ export class KanbanPanel {
             break
           case 'createFeature': {
             await this._createFeature(message.data)
-            const createConfig = vscode.workspace.getConfiguration('kanban-iaca')
+            const createConfig = vscode.workspace.getConfiguration('kanban-classe')
             if (createConfig.get<boolean>('markdownEditorMode', false)) {
               // Open the newly created feature in native editor
               const created = this._features[this._features.length - 1]
@@ -132,7 +132,7 @@ export class KanbanPanel {
             await this._updateFeature(message.featureId, message.updates)
             break
           case 'openFeature': {
-            const openConfig = vscode.workspace.getConfiguration('kanban-iaca')
+            const openConfig = vscode.workspace.getConfiguration('kanban-classe')
             if (openConfig.get<boolean>('markdownEditorMode', false)) {
               this._openFeatureInNativeEditor(message.featureId)
             } else {
@@ -158,32 +158,32 @@ export class KanbanPanel {
             await this._openMarkdownLink(message.featureId, message.href)
             break
           case 'openSettings':
-            vscode.commands.executeCommand('workbench.action.openSettings', '@ext:LachyFS.kanban-iaca')
+            vscode.commands.executeCommand('workbench.action.openSettings', '@ext:LachyFS.kanban-classe')
             break
           case 'toggleColumnCollapsed': {
-            const collapsed: string[] = this._context.workspaceState.get('kanban-iaca.collapsedColumns', [])
+            const collapsed: string[] = this._context.workspaceState.get('kanban-classe.collapsedColumns', [])
             const idx = collapsed.indexOf(message.columnId)
             if (idx >= 0) {
               collapsed.splice(idx, 1)
             } else {
               collapsed.push(message.columnId)
             }
-            await this._context.workspaceState.update('kanban-iaca.collapsedColumns', collapsed)
+            await this._context.workspaceState.update('kanban-classe.collapsedColumns', collapsed)
             break
           }
           case 'setBoardViewMode': {
-            await this._context.workspaceState.update('kanban-iaca.boardViewMode', message.mode)
+            await this._context.workspaceState.update('kanban-classe.boardViewMode', message.mode)
             break
           }
           case 'toggleEpicCollapsed': {
-            const collapsedEpics: string[] = this._context.workspaceState.get('kanban-iaca.collapsedEpics', [])
+            const collapsedEpics: string[] = this._context.workspaceState.get('kanban-classe.collapsedEpics', [])
             const idx = collapsedEpics.indexOf(message.epicKey)
             if (idx >= 0) {
               collapsedEpics.splice(idx, 1)
             } else {
               collapsedEpics.push(message.epicKey)
             }
-            await this._context.workspaceState.update('kanban-iaca.collapsedEpics', collapsedEpics)
+            await this._context.workspaceState.update('kanban-classe.collapsedEpics', collapsedEpics)
             break
           }
           case 'moveAllCards':
@@ -212,11 +212,11 @@ export class KanbanPanel {
 
     // Listen for settings changes and push updates to webview
     vscode.workspace.onDidChangeConfiguration(e => {
-      if (e.affectsConfiguration('kanban-iaca')) {
-        if (e.affectsConfiguration('kanban-iaca.language')) {
+      if (e.affectsConfiguration('kanban-classe')) {
+        if (e.affectsConfiguration('kanban-classe.language')) {
           reloadBundle()
         }
-        if (e.affectsConfiguration('kanban-iaca.featuresDirectory')) {
+        if (e.affectsConfiguration('kanban-classe.featuresDirectory')) {
           // Features directory changed - need to reload everything
           this._panel.webview.options = { ...this._panel.webview.options, localResourceRoots: [
             vscode.Uri.joinPath(this._extensionUri, 'dist'), ...this._getMarkdownResourceRoots()
@@ -225,16 +225,16 @@ export class KanbanPanel {
           this._loadFeatures().then(() => this._sendFeaturesToWebview())
         } else {
           this._sendFeaturesToWebview()
-          if (e.affectsConfiguration('kanban-iaca.filenamePattern')) {
+          if (e.affectsConfiguration('kanban-classe.filenamePattern')) {
             this._promptFilenamePatternMigration()
           }
           // Handle live zoom updates
-          if (e.affectsConfiguration('kanban-iaca.zoomLevel')) {
-            const config = vscode.workspace.getConfiguration('kanban-iaca')
+          if (e.affectsConfiguration('kanban-classe.zoomLevel')) {
+            const config = vscode.workspace.getConfiguration('kanban-classe')
             const newZoom = normalizeZoomLevel(config.get('zoomLevel'))
             this._panel.webview.postMessage({ type: 'updateZoom', value: newZoom })
           }
-          if (e.affectsConfiguration('kanban-iaca.language')) {
+          if (e.affectsConfiguration('kanban-classe.language')) {
             this._promptColumnLanguageMigration()
           }
         }
@@ -325,7 +325,7 @@ export class KanbanPanel {
     const nonce = this._getNonce()
 
     // Fetch the zoom level from the workspace configuration
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const zoomLevel = normalizeZoomLevel(config.get('zoomLevel'))
 
     return `<!DOCTYPE html>
@@ -361,7 +361,7 @@ export class KanbanPanel {
     if (!workspaceFolders || workspaceFolders.length === 0) {
       return null
     }
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const featuresDirectory = config.get<string>('featuresDirectory') || '.devtool/features'
     return path.join(workspaceFolders[0].uri.fsPath, featuresDirectory)
   }
@@ -554,7 +554,7 @@ export class KanbanPanel {
   }
 
   public openFeature(featureId: string): void {
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     if (config.get<boolean>('markdownEditorMode', false)) {
       this._openFeatureInNativeEditor(featureId)
     } else {
@@ -570,7 +570,7 @@ export class KanbanPanel {
     }
 
     const title = getTitleFromContent(data.content)
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const pattern = config.get<FilenamePattern>('filenamePattern', 'name-date')
     const filename = generateFeatureFilename(title, pattern)
     const now = new Date().toISOString()
@@ -856,7 +856,7 @@ export class KanbanPanel {
     const target = resolveMarkdownLink(href, source.filePath, this._getMarkdownResourceRoots().map(uri => uri.fsPath))
     if (!target || !await fileExists(target)) return
     const feature = this._features.find(item => path.resolve(item.filePath) === target)
-    const nativeEditor = vscode.workspace.getConfiguration('kanban-iaca').get<boolean>('markdownEditorMode', false)
+    const nativeEditor = vscode.workspace.getConfiguration('kanban-classe').get<boolean>('markdownEditorMode', false)
     if (feature && !nativeEditor) {
       await this._sendFeatureContent(feature.id)
     } else {
@@ -979,7 +979,7 @@ export class KanbanPanel {
     })
 
     // Use provided agent or fall back to config
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const selectedAgent = normalizeAIAgent(agent || config.get<string>('aiAgent'))
     const selectedPermissionMode = normalizeAIPermissionMode(permissionMode)
     const launch = await getAITerminalOptions(selectedAgent, selectedPermissionMode, prompt)
@@ -1071,7 +1071,7 @@ export class KanbanPanel {
   }
 
   private async _promptColumnLanguageMigration(): Promise<void> {
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const columns = config.get<KanbanColumn[]>('columns')
     if (!columns || columns.length === 0) return
 
@@ -1105,7 +1105,7 @@ export class KanbanPanel {
     const featuresDir = this._getWorkspaceFeaturesDir()
     if (!featuresDir) return
 
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
     const pattern = config.get<FilenamePattern>('filenamePattern', 'name-date')
 
     let renamed = 0
@@ -1155,7 +1155,7 @@ export class KanbanPanel {
   }
 
   private _sendFeaturesToWebview(): void {
-    const config = vscode.workspace.getConfiguration('kanban-iaca')
+    const config = vscode.workspace.getConfiguration('kanban-classe')
 
     const defaultColumns: KanbanColumn[] = [
       { id: 'backlog', name: 'Backlog', color: '#6b7280' },
@@ -1180,9 +1180,9 @@ export class KanbanPanel {
       defaultStatus: config.get<FeatureStatus>('defaultStatus', 'backlog')
     }
 
-    const collapsedColumns: string[] = this._context.workspaceState.get('kanban-iaca.collapsedColumns', [])
-    const boardViewMode: BoardViewMode = this._context.workspaceState.get('kanban-iaca.boardViewMode', 'standard')
-    const collapsedEpics: string[] = this._context.workspaceState.get('kanban-iaca.collapsedEpics', [])
+    const collapsedColumns: string[] = this._context.workspaceState.get('kanban-classe.collapsedColumns', [])
+    const boardViewMode: BoardViewMode = this._context.workspaceState.get('kanban-classe.boardViewMode', 'standard')
+    const collapsedEpics: string[] = this._context.workspaceState.get('kanban-classe.collapsedEpics', [])
 
     const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath
     const features = this._features.map(f => ({

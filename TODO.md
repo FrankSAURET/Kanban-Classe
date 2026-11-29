@@ -1,6 +1,6 @@
-# TODO — kanban-iaca
+# TODO — Kanban Classe
 
-Fork de [Kanban Markdown](https://github.com/LachyFS/kanban-markdown-vscode-extension) v1.15.1 (MIT), branche `kanban-iaca`.
+Fork de [Kanban Markdown](https://github.com/LachyFS/kanban-markdown-vscode-extension) v1.15.1 (MIT), branche `kanban-classe`.
 Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commun** de la classe (réseau IACA), sans compte ni synchronisation externe.
 
 ## Contexte retenu
@@ -25,11 +25,11 @@ Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commu
 
 ## Étape 0 — Préparation (fait / à finir)
 
-- [x] Clone, branche `kanban-iaca`, renommage des identifiants `kanban-markdown` → `kanban-iaca`, publisher `electropol-fr`, version 0.1.0
+- [x] Clone, branche `kanban-classe`, renommage des identifiants `kanban-markdown` → `kanban-classe`, publisher `electropol-fr`, version 0.1.0
 - [x] Attribution MIT conservée (LICENSE : LachyFS + fork)
 - [x] Icône 3D (`resources/icon.webp`, `icon.png` 256 px pour le Marketplace, `icon.svg` source)
-- [ ] **Vérifier le nom « IACA »** sur data.inpi.fr (et EUIPO) avant toute publication ; sinon nom de repli (ex. « Kanban Classe — compatible IACA »)
-- [ ] Créer le dépôt GitHub `electropol-fr/kanban-iaca`, pousser la branche, garder `upstream` = LachyFS
+- [x] Nom définitif : **Kanban Classe** (`kanban-classe`), sans marque tierce
+- [ ] Créer le dépôt GitHub `electropol-fr/kanban-classe`, pousser la branche, garder `upstream` = LachyFS
 - [ ] Traduire l'interface en français (fichiers `l10n/`, `package.nls.fr.json`)
 - [ ] Mettre à jour README (usage en classe, crédits LachyFS)
 
@@ -54,7 +54,7 @@ Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commu
 
 ## Étape 3 — Configuration et identité
 
-- [ ] Réglages `kanban-iaca.tasksPath` (Commun) et `kanban-iaca.configPath` (Ressources)
+- [ ] Réglages `kanban-classe.tasksPath` (Commun) et `kanban-classe.configPath` (Ressources)
 - [ ] `config.yml` (Ressources) : équipe, acteurs `{ login: prénom/initiales }`, colonnes, poids par défaut
 - [ ] Lire `os.userInfo().username` → acteur courant ; filtre « Mes tâches » par défaut
 - [ ] Champ `modifiedBy` (traçabilité, utile pour l'évaluation)
@@ -77,7 +77,7 @@ Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commu
 ## Étape 6 — Déploiement au lycée
 
 - [ ] Générer le `.vsix` (`pnpm vsce package`)
-- [ ] Script d'installation pour élève (`code --install-extension kanban-iaca.vsix`) déposé dans Ressources, ou à demander à l'administrateur IACA
+- [ ] Script d'installation pour élève (`code --install-extension kanban-classe.vsix`) déposé dans Ressources, ou à demander à l'administrateur IACA
 - [ ] Fiche élève d'une page + fiche professeur (création d'un tableau, config.yml)
 - [ ] Note RGPD : données internes au lycée, prénoms/initiales, finalité pédagogique (information du DPD si usage généralisé)
 
