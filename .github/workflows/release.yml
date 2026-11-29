@@ -1,9 +1,10 @@
 name: Release
 
+# Hérité de l'original. Plus déclenché par les étiquettes v* : la publication passe par
+# « npm run publier » (Marketplace + Open VSX) depuis le poste, et la version GitHub est créée
+# à la main avec le .vsix. Lancement manuel seulement, pour ne jamais publier deux fois.
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write

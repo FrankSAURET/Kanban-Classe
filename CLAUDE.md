@@ -6,7 +6,10 @@ Fork de [Kanban Markdown](https://github.com/LachyFS/kanban-markdown-vscode-exte
 - Dépôt : https://github.com/FrankSAURET/Kanban-Classe (public, branche `main`)
 - Remote `upstream` : LachyFS (pour récupérer ses corrections)
 - Local : `C:\- VS Code\Extensions\Kanban-Classe` — dépôt Git **indépendant**, imbriqué dans `C:\- VS Code\Extensions` qui est lui-même un dépôt (`abriand-sin`, ne suit que son README). Toujours vérifier `git rev-parse --show-toplevel` avant une commande Git scriptée.
-- Identifiant d'extension : `kanban-classe` (réglages et commandes `kanban-classe.*`), nom affiché « Kanban Classe », publisher `electropol-fr`, version 0.1.x
+- Identifiant d'extension : `kanban-classe` (réglages et commandes `kanban-classe.*`), nom affiché « Kanban Classe », publisher `electropol-fr`
+- Versions : règles communes aux extensions de Frank (calver public `2026.11.0` + `buildNumber` à 4 segments `2026.11.0.N` incrémenté à chaque lot, CHANGELOG français sous « prochaine publication »). Version GitHub `v2026.11.0` le 29/11/2026 ; Marketplace + Open VSX en attente d'un jeton `electropol-fr` renouvelé.
+- Livraison : `npm run package` (`.vsix` au buildNumber, installé), `npm run publier` (Marketplace + Open VSX, `.vsix` public à la racine). `release.yml` est en lancement manuel : la version GitHub se crée à la main (`gh release create`) avec le `.vsix`.
+- pnpm n'est pas dans le PATH du poste : `corepack pnpm …` (les scripts npm appellent `npm run`).
 - Le plan de travail détaillé est dans `TODO.md`.
 
 ## Pourquoi ce fork (décisions prises le 28-29/11/2026)
