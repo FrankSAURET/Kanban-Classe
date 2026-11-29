@@ -8,12 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/electropol-fr/kanban-classe"
+    "url": "https://github.com/FrankSAURET/Kanban-Classe"
   },
   "bugs": {
-    "url": "https://github.com/electropol-fr/kanban-classe/issues"
+    "url": "https://github.com/FrankSAURET/Kanban-Classe/issues"
   },
-  "homepage": "https://github.com/electropol-fr/kanban-classe#readme",
+  "homepage": "https://github.com/FrankSAURET/Kanban-Classe#readme",
   "icon": "resources/icon.png",
   "galleryBanner": {
     "color": "#1e1e1e",
