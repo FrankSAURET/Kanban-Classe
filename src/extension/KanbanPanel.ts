@@ -158,7 +158,7 @@ export class KanbanPanel {
             await this._openMarkdownLink(message.featureId, message.href)
             break
           case 'openSettings':
-            vscode.commands.executeCommand('workbench.action.openSettings', '@ext:LachyFS.kanban-classe')
+            vscode.commands.executeCommand('workbench.action.openSettings', '@ext:electropol-fr.kanban-classe')
             break
           case 'toggleColumnCollapsed': {
             const collapsed: string[] = this._context.workspaceState.get('kanban-classe.collapsedColumns', [])

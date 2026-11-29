@@ -29,6 +29,8 @@ Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commu
 - [x] Attribution MIT conservée (LICENSE : LachyFS + fork)
 - [x] Icône 3D (`resources/icon.webp`, `icon.png` 256 px pour le Marketplace, `icon.svg` source)
 - [x] Nom définitif : **Kanban Classe** (`kanban-classe`), sans marque tierce
+- ✅ Intégration continue : identifiant `LachyFS.kanban-classe` oublié au renommage (test d'activation + bouton Réglages du panneau) → `electropol-fr.kanban-classe` ; matrice 3 OS (ajout macOS) avec `fail-fast: false`
+- ⏳ Test d'intégration local impossible tel quel : le lanceur (`@vscode/test-electron`, `shell: true`) casse sur l'espace de `C:\- VS Code`
 - [ ] Créer le dépôt GitHub `electropol-fr/kanban-classe`, pousser la branche, garder `upstream` = LachyFS
 - [ ] Traduire l'interface en français (fichiers `l10n/`, `package.nls.fr.json`)
 - [ ] Mettre à jour README (usage en classe, crédits LachyFS)
