@@ -61,22 +61,32 @@ Exemples : Digipad (La Digitale, sans compte élève), Kanboard ou Wekan auto-h�
 - **Pour** : rien à développer, temps réel natif, multi-utilisateur éprouvé.
 - **Contre** : ne couvre pas les besoins validés (points de vérification pondérés, plusieurs acteurs, estimation, prérequis, récapitulatif synchronisé) ; hors de l'environnement de travail des élèves ; comptes ou hébergement selon l'outil ; Trello = données hors UE.
 
+### 8. Éléa (Moodle de l'Éducation nationale)
+
+Plateforme Moodle académique, élèves connectés par l'ENT ou ÉduConnect. Deux usages possibles.
+
+- **Éléa comme stockage de l'extension** : passer par les services web de Moodle (API REST). Ils exigent un jeton par utilisateur et une activation par l'administrateur de la plateforme, presque toujours désactivée pour les élèves. Aucune activité ne sert de dépôt de fichiers modifiables par tous. **Impasse.**
+- **Éléa à la place de l'extension** : un kanban directement dans un parcours. Deux possibilités : l'activité **Base de données** (une fiche par tâche, champs statut, acteurs, échéance, mais pas de colonnes ni de glisser-déposer) ou le greffon **Kanban** (`mod_kanban`) s'il est installé sur la plateforme de l'académie (à vérifier, l'enseignant ne peut pas l'ajouter lui-même).
+- **Pour** : comptes existants, hébergement Éducation nationale, sauvegardé, accessible depuis la maison, droits gérés par Moodle (pas de casse possible), temps réel ou presque, rien à installer sur les postes.
+- **Contre** : hors de VS Code ; points de vérification pondérés, estimation, prérequis et récapitulatif absents ou à bricoler ; dépend de ce que l'académie a installé.
+
 ## Tableau de synthèse
 
 Notation : ✅ bon, ⚠️ moyen ou à vérifier, ❌ bloquant.
 
-| Critère | IACA Commun | Nuage | OneDrive | Git | Live Share | Serveur local | Outil web |
-|---|---|---|---|---|---|---|---|
-| Sans compte élève | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ⚠️ |
-| Disponible tout de suite | ✅ | ⚠️ | ❌ | ⚠️ | ⚠️ | ❌ | ✅ |
-| Données dans l'établissement | ✅ | ✅ | ❌ | ⚠️ | ⚠️ | ✅ | ⚠️ |
-| Modifications simultanées | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ |
-| Risque de perte silencieuse | ⚠️ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ | ✅ |
-| Protection contre la casse | ❌ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ |
-| Sauvegarde | ✅ | ✅ | ✅ | ✅ | ❌ | ⚠️ | ⚠️ |
-| Couvre les besoins 1 à 9 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Effort de développement | moyen | moyen | moyen | moyen | faible | élevé | nul |
-| Dépendance à un tiers | lycée | académie | Microsoft | forge | Microsoft | enseignant | éditeur |
+| Critère | IACA Commun | Nuage | OneDrive | Git | Live Share | Serveur local | Outil web | Éléa |
+|---|---|---|---|---|---|---|---|---|
+| Sans compte élève | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ⚠️ | ✅ |
+| Disponible tout de suite | ✅ | ⚠️ | ❌ | ⚠️ | ⚠️ | ❌ | ✅ | ✅ |
+| Données dans l'établissement | ✅ | ✅ | ❌ | ⚠️ | ⚠️ | ✅ | ⚠️ | ✅ (académie) |
+| Modifications simultanées | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ | ✅ |
+| Risque de perte silencieuse | ⚠️ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Protection contre la casse | ❌ | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |
+| Sauvegarde | ✅ | ✅ | ✅ | ✅ | ❌ | ⚠️ | ⚠️ | ✅ |
+| Couvre les besoins 1 à 9 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Utilisable par l'extension | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Effort de développement | moyen | moyen | moyen | moyen | faible | élevé | nul | nul |
+| Dépendance à un tiers | lycée | académie | Microsoft | forge | Microsoft | enseignant | éditeur | académie |
 
 ## Recommandation
 
@@ -85,7 +95,8 @@ IACA `Commun` reste la seule solution disponible sans compte ni administrateur, 
 Deux précautions :
 
 1. **Valider IACA par un essai réel avant de coder l'étape 1** (voir protocole ci-dessous). Une seule inconnue bloquante — chemin inaccessible depuis VS Code, fichiers hors connexion actifs — change la décision.
-2. **Isoler le stockage derrière une interface** (`storage.ts`) : lire, écrire avec contrôle de version, lister, archiver. Si un serveur local (solution 6) devient possible plus tard, il remplacera ce module sans toucher au reste.
+2. **Regarder Éléa en parallèle** : si le greffon Kanban est installé dans l'académie, il offre un plan B immédiat, robuste et sans développement, au prix des besoins 3, 6, 7 et 8.
+3. **Isoler le stockage derrière une interface** (`storage.ts`) : lire, écrire avec contrôle de version, lister, archiver. Si un serveur local (solution 6) devient possible plus tard, il remplacera ce module sans toucher au reste.
 
 ## Protocole d'essai IACA (une séance, 2 ou 3 postes)
 
