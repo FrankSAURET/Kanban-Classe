@@ -128,10 +128,10 @@ jobs:
         run: pnpm run build
 
       - name: Package extension
-        run: pnpm run package
+        run: pnpm run package -- --no-install
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kanban-markdown-${{ github.sha }}
-          path: "releases/*.vsix"
+          name: kanban-classe-${{ github.sha }}
+          path: "*.vsix"

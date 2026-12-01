@@ -4,7 +4,7 @@
   "description": "Kanban partagé pour les projets d'équipe en classe (dossier réseau commun). Fork de Kanban Markdown (LachyFS).",
   "private": true,
   "version": "2026.11.0",
-  "buildNumber": "2026.11.0.1",
+  "buildNumber": "2026.11.0.2",
   "packageManager": "pnpm@9.15.9",
   "publisher": "electropol-fr",
   "license": "MIT",

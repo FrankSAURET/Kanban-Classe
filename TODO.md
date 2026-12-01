@@ -13,6 +13,10 @@ Cible : tableau kanban partagé par une équipe d'élèves dans l'espace **Commu
 
 # Journal
 
+# v2026.11.0 — 2026.11.0.2
+
+1. ✅ CI : la tâche `build` échouait (`code: not found`) car `npm run package` installe le `.vsix`. CI et `release.yml` appellent désormais `package -- --no-install` ; chemin de l'artefact corrigé (`releases/*.vsix` → `*.vsix`, le `.vsix` sort à la racine).
+
 # v2026.11.0 — 2026.11.0.1
 
 1. ✅ Passage en calver : version publique `2026.11.0`, `buildNumber` `2026.11.0.1`, manifeste `private`.
