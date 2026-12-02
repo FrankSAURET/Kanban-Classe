@@ -1,8 +1,9 @@
 name: Release
 
-# Hérité de l'original. Plus déclenché par les étiquettes v* : la publication passe par
-# « npm run publier » (Marketplace + Open VSX) depuis le poste, et la version GitHub est créée
-# à la main avec le .vsix. Lancement manuel seulement, pour ne jamais publier deux fois.
+# Hérité de l'original. Plus déclenché par les étiquettes v* : la publication Marketplace + Open VSX
+# passe par publier.yml (Trusted Publishing, étiquette posée par « npm run publier »). Ce flux ne publie
+# plus rien sur les places de marché : il teste et crée une version GitHub avec le .vsix.
+# Lancement manuel seulement.
 on:
   workflow_dispatch:
 
@@ -79,12 +80,5 @@ jobs:
           files: "*.vsix"
           generate_release_notes: true
 
-      - name: Publish to VS Code Marketplace
-        run: pnpm exec vsce publish --no-dependencies
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-
-      - name: Publish to Open VSX
-        run: pnpm exec ovsx publish *.vsix
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      # Étapes « Publish to VS Code Marketplace / Open VSX » (VSCE_PAT, OVSX_PAT) retirées le 02/12/2026 :
+      # PAT supprimés, la publication passe par publier.yml (Trusted Publishing, OIDC).

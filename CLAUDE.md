@@ -7,10 +7,19 @@ Fork de [Kanban Markdown](https://github.com/LachyFS/kanban-markdown-vscode-exte
 - Remote `upstream` : LachyFS (pour récupérer ses corrections)
 - Local : `C:\- VS Code\Extensions\Kanban-Classe` — dépôt Git **indépendant**, imbriqué dans `C:\- VS Code\Extensions` qui est lui-même un dépôt (`abriand-sin`, ne suit que son README). Toujours vérifier `git rev-parse --show-toplevel` avant une commande Git scriptée.
 - Identifiant d'extension : `kanban-classe` (réglages et commandes `kanban-classe.*`), nom affiché « Kanban Classe », publisher `electropol-fr`
-- Versions : règles communes aux extensions de Frank (calver public `2026.11.0` + `buildNumber` à 4 segments `2026.11.0.N` incrémenté à chaque lot, CHANGELOG français sous « prochaine publication »). Version GitHub `v2026.11.0` le 29/11/2026 ; Marketplace + Open VSX en attente d'un jeton `electropol-fr` renouvelé.
-- Livraison : `npm run package` (`.vsix` au buildNumber, installé), `npm run publier` (Marketplace + Open VSX, `.vsix` public à la racine). `release.yml` est en lancement manuel : la version GitHub se crée à la main (`gh release create`) avec le `.vsix`.
+- Versions : règles communes aux extensions de Frank (calver public `2026.11.0` + `buildNumber` à 4 segments `2026.11.0.N` incrémenté à chaque lot, CHANGELOG français sous « prochaine publication »). Version GitHub `v2026.11.0` le 29/11/2026 ; jamais publiée sur le Marketplace ni Open VSX (l'étiquette `v2026.11.0` existe déjà : la première publication se fera sous une nouvelle version, `2026.12.0`).
+- Livraison : `npm run package` (`.vsix` au buildNumber, installé), `npm run publier` (pose l'étiquette, voir « Publication » ci-dessous). `release.yml` est en lancement manuel et ne publie plus sur les places de marché : la version GitHub se crée à la main (`gh release create`) avec le `.vsix`.
 - pnpm n'est pas dans le PATH du poste : `corepack pnpm …` (les scripts npm appellent `npm run`).
 - Le plan de travail détaillé est dans `TODO.md`.
+
+## Publication — Trusted Publishing, AUCUN PAT (depuis le 02/12/2026)
+Les PAT Marketplace et Open VSX sont **supprimés** : plus de publication depuis le poste. La seule voie : une étiquette `v<version>` déclenche [publier.yml](.github/workflows/publier.yml) (GitHub Actions, OIDC, environnement `marketplace`), qui publie sur le Marketplace PUIS sur Open VSX.
+1. « On prépare la publication » : version calver du jour dans package.json, CHANGELOG daté, CLAUDE.md (état des versions), TODO, typecheck + build, enregistrement + envoi sur `main`.
+2. « Publie » : `npm run publier` (vérifie CHANGELOG, enregistrement envoyé, étiquette libre, puis pose et envoie `v<version>`). `npm run publier -- --dry-run` construit le `.vsix` sans rien poser.
+3. Frank approuve : Actions → le travail → **Review deployments** → `marketplace`. Je surveille (`gh run watch <id>`), puis vérifie en ligne : `curl https://open-vsx.org/api/electropol-fr/kanban-classe/<version>` (200) et `npx @vscode/vsce show electropol-fr.kanban-classe`. Compter ~12 min entre « Published » et l'affichage.
+4. Échec avant toute publication → corriger, retirer l'étiquette (`git push origin :v<version>` + `git tag -d`) et la reposer. Open VSX seul en échec → « Re-run jobs » (`--skip-duplicate` saute le Marketplace).
+- **`@vscode/vsce` ≥ 4.1.1** obligatoire : la 4.0.0 envoie l'échange OIDC sans `api-version` (400 de la Marketplace). Versions figées exactes dans package.json : vsce `4.1.1`, ovsx `1.3.0`.
+- Côté sites (une fois) : politique Trusted Publishing sur la Marketplace (éditeur electropol-fr) et sur open-vsx.org, triplet `FrankSAURET/Kanban-Classe` / `publier.yml` / `marketplace`.
 
 ## Pourquoi ce fork (décisions prises le 28-29/11/2026)
 
